@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Zomcraft</title>
+  <style>
+    body { margin: 0; overflow: hidden; font-family: 'Segoe UI', sans-serif; user-select: none; }
+    #startScreen {
+      position: fixed; inset: 0; background: rgba(12, 18, 14, 0.9);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      color: white; z-index: 20;
+    }
+    #startScreen h1 { font-size: 3.2rem; margin: 0 0 8px; color: #5cd65c; letter-spacing: 2px; }
+    #startScreen p { color: #bbb; margin-bottom: 20px; text-align: center; line-height: 1.5; }
+    #nameInput {
+      padding: 12px; font-size: 1rem; border: none; border-radius: 6px;
+      margin-bottom: 12px; text-align: center; width: 220px;
+    }
+    #playBtn {
+      padding: 12px 36px; font-size: 1.1rem; font-weight: bold;
+      background: #3b8c3b; color: white; border: none; border-radius: 6px; cursor: pointer;
+    }
+    #playBtn:hover { background: #4caf50; }
+    #hud {
+      position: fixed; top: 15px; left: 15px; display: none; gap: 12px; z-index: 10;
+    }
+    .badge {
+      background: rgba(0, 0, 0, 0.65); color: white; padding: 8px 14px;
+      border-radius: 8px; font-weight: bold; font-size: 0.95rem;
+    }
+    #chatContainer {
+      position: fixed; bottom: 15px; left: 15px; width: 320px;
+      display: none; flex-direction: column; z-index: 10;
+    }
+    #chatMessages {
+      height: 150px; overflow-y: auto; background: rgba(0, 0, 0, 0.55);
+      border-radius: 8px 8px 0 0; padding: 8px; color: white;
+      font-size: 0.88rem; display: flex; flex-direction: column; gap: 4px;
+    }
+    .sysMsg { color: #cccccc; font-style: italic; }
+    #chatInput {
+      border: none; padding: 9px; border-radius: 0 0 8px 8px;
+      background: rgba(20, 20, 20, 0.85); color: white; outline: none; font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <div id="startScreen">
+    <h1>ZOMCRAFT</h1>
+    <p>
+      <b>WASD / Arrows:</b> Move &nbsp;|&nbsp; <b>Space:</b> Jump<br>
+      <b>Left Click:</b> Chop Trees / Hit Zombies &nbsp;|&nbsp; <b>B (or Right Click):</b> Build Wall (5 Wood)<br>
+      <b>Enter:</b> Chat
+    </p>
+    <input id="nameInput" type="text" placeholder="Enter your name..." maxlength="15" />
+    <button id="playBtn">PLAY</button>
+  </div>
+
+  <div id="hud">
+    <div class="badge" id="timeBadge">☀️ Day: 30s</div>
+    <div class="badge" id="hpBadge">❤️ HP: 100</div>
+    <div class="badge" id="woodBadge">🪵 Wood: 0</div>
+  </div>
+
+  <div id="chatContainer">
+    <div id="chatMessages"></div>
+    <input id="chatInput" type="text" placeholder="Press Enter to chat..." maxlength="120" />
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script type="module" src="/game.js"></script>
+</body>
+</html>
